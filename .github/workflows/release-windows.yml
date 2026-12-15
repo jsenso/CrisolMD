@@ -16,29 +16,26 @@ jobs:
 
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Configurar Node.js 20
-        uses: actions/setup-node@v4
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
-          cache: npm
+          node-version: '24'
+          package-manager-cache: false
 
       - name: Configurar Rust estable
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache de compilación Rust (Cargo)
-        uses: swatinem/rust-cache@v2
-        with:
-          workspaces: 'src-tauri -> target'
-
       - name: Instalar dependencias npm
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
-      - name: Verificar tipos TypeScript y pruebas unitarias
+      - name: Verificar tipos TypeScript
+        run: npm run lint
+
+      - name: Ejecutar pruebas unitarias
         shell: pwsh
         run: |
-          npm run lint
           $testFiles = Get-ChildItem -Path src -Recurse -Filter "*.test.ts" | Select-Object -ExpandProperty FullName
           npx tsx --test @testFiles
 
@@ -69,7 +66,7 @@ jobs:
           $hashes | Out-File -FilePath "release-out/SHA256SUMS.txt" -Encoding utf8
 
       - name: Subir artefacto de compilación
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CrisolMD-Windows11-Portable
           path: release-out/*
@@ -77,7 +74,7 @@ jobs:
 
       - name: Publicar Release en GitHub (cuando hay etiqueta v*)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
           files: |
