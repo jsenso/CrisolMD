@@ -28,16 +28,16 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Instalar dependencias npm
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Verificar tipos TypeScript
         run: npm run lint
 
       - name: Ejecutar pruebas unitarias
-        shell: pwsh
+        shell: bash
         run: |
-          $testFiles = Get-ChildItem -Path src -Recurse -Filter "*.test.ts" | Select-Object -ExpandProperty FullName
-          npx tsx --test @testFiles
+          shopt -s globstar
+          npx tsx --test src/**/*.test.ts
 
       - name: Compilar ejecutable portable único CrisolMD.exe (Tauri v2)
         run: npx tauri build --no-bundle
