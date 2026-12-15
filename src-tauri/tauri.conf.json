@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CrisolMD",
+  "version": "2.0.0",
+  "identifier": "es.ugr.jsenso.crisolmd",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "CrisolMD v2.0 — Conversor Universal a Markdown Local",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 900,
+        "minHeight": 640,
+        "resizable": true,
+        "fullscreen": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' http://tauri.localhost https://tauri.localhost asset:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: http://tauri.localhost https://tauri.localhost; worker-src 'self' blob: http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; font-src 'self' data: http://tauri.localhost https://tauri.localhost; img-src 'self' blob: data: asset: http://tauri.localhost https://tauri.localhost; connect-src 'self' blob: data: ipc: http://ipc.localhost https://ipc.localhost http://tauri.localhost https://tauri.localhost; object-src 'none'; base-uri 'self'; form-action 'self';"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}

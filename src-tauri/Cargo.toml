@@ -1,0 +1,26 @@
+[package]
+name = "crisolmd"
+version = "2.0.0"
+description = "CrisolMD — Conversor universal de archivos a Markdown 100% local, privado y portable para Windows 11."
+authors = ["Jose A. Senso <jsenso@ugr.es>"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "crisolmd_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "CrisolMD"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

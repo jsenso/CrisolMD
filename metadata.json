@@ -1,0 +1,9 @@
+{
+  "name": "FolioMD",
+  "version": "1.0.0",
+  "author": "Jose A. Senso <jsenso@ugr.es>",
+  "license": "MIT",
+  "description": "Conversor universal de archivos a Markdown 100% local, privado y portable para Windows 11.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

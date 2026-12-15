@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrisolMD v2.0 — Conversor Universal a Markdown Local</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' http://tauri.localhost https://tauri.localhost asset:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: http://tauri.localhost https://tauri.localhost; worker-src 'self' blob: http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' http://tauri.localhost https://tauri.localhost; font-src 'self' data: http://tauri.localhost https://tauri.localhost; img-src 'self' blob: data: asset: http://tauri.localhost https://tauri.localhost; connect-src 'self' blob: data: ipc: http://ipc.localhost https://ipc.localhost http://tauri.localhost https://tauri.localhost; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="author" content="Jose A. Senso (jsenso@ugr.es)" />
+    <meta name="application-name" content="CrisolMD v2.0" />
+    <meta
+      name="description"
+      content="Conversor universal de archivos a Markdown 100% local, privado y portable para Windows 11."
+    />
+    <meta property="og:title" content="CrisolMD v2.0 — Conversor Universal a Markdown Local" />
+    <meta
+      property="og:description"
+      content="Convierte PDF, Word, Excel, PowerPoint, EPUB, ODT, EML, IPYNB, HTML, CSV, JSON, imágenes OCR y árboles de carpetas a Markdown sin conexión."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2563EB" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CrisolMD" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body class="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
